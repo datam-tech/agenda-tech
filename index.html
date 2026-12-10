@@ -164,19 +164,6 @@
     </div>
   </nav>
 
-  <!-- Banner Peringatan jika URL Apps Script belum diisi -->
-  <div id="api-warning-banner" class="hidden max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 text-xs text-amber-800">
-        <span class="text-base">⚠️</span>
-        <span><strong>URL Web App Google Apps Script belum diatur.</strong> Saat ini memakai penyimpanan lokal sementara.</span>
-      </div>
-      <button onclick="openConfigModal()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white cursor-pointer shrink-0">
-        Hubungkan Google Sheets
-      </button>
-    </div>
-  </div>
-
   <!-- Main Workspace -->
   <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -450,28 +437,6 @@
     </div>
   </div>
 
-  <!-- MODAL KONFIGURASI URL APPS SCRIPT -->
-  <div id="config-modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-pink-100 timeline-enter space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-slate-800">Koneksi Google Apps Script</h3>
-        <button onclick="closeConfigModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold cursor-pointer">&times;</button>
-      </div>
-      <p class="text-xs text-slate-500 leading-relaxed">
-        Tempelkan <strong>URL Web App</strong> hasil deploy dari Google Apps Script Anda (berakhiran <code class="bg-slate-100 px-1 rounded">/exec</code>).
-      </p>
-      <div>
-        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">URL Web App (/exec)</label>
-        <input type="url" id="input-script-url" placeholder="https://script.google.com/macros/s/xxxxx/exec"
-          class="w-full px-3.5 py-2.5 rounded-xl text-xs font-medium bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-lilac-300" />
-      </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeConfigModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 cursor-pointer">Batal</button>
-        <button onclick="saveConfigUrl()" class="px-4 py-2 rounded-xl text-xs font-bold text-white btn-gradient cursor-pointer">Simpan & Muat Data</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Delete Confirmation Modal -->
   <div id="delete-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/35 backdrop-blur-xs">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-pink-100 text-center timeline-enter">
@@ -505,10 +470,9 @@
 
   <script>
     // =========================================================================
-    // ISI URL WEB APP GOOGLE APPS SCRIPT ANDA DI SINI (BERAKHIRAN /exec)
+    // TEMPELKAN URL WEB APP GOOGLE APPS SCRIPT ANDA DI BAWAH INI (/exec)
     // =========================================================================
-    const DEFAULT_APPS_SCRIPT_URL = '';
-    const CONFIG_URL_KEY = 'gm_agenda_script_url_v1';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/PASTE_URL_DEPLOY_ANDA_DISINI/exec';
     const LOCAL_BACKUP_KEY = 'gm_agenda_github_local_v1';
 
     let agendas = [];
@@ -517,28 +481,10 @@
     let pendingDeleteId = null;
 
     function getScriptUrl() {
-      return localStorage.getItem(CONFIG_URL_KEY) || DEFAULT_APPS_SCRIPT_URL;
-    }
-
-    function openConfigModal() {
-      document.getElementById('input-script-url').value = getScriptUrl();
-      const modal = document.getElementById('config-modal-overlay');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeConfigModal() {
-      const modal = document.getElementById('config-modal-overlay');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function saveConfigUrl() {
-      const val = document.getElementById('input-script-url').value.trim();
-      localStorage.setItem(CONFIG_URL_KEY, val);
-      closeConfigModal();
-      showToast('URL Google Apps Script disimpan');
-      loadFromSheets();
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('PASTE_URL_DEPLOY_ANDA_DISINI')) {
+        return '';
+      }
+      return APPS_SCRIPT_URL.trim();
     }
 
     const DAY_NAMES = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -630,12 +576,10 @@
     // =========================================================================
     async function loadFromSheets() {
       const scriptUrl = getScriptUrl();
-      const warningBanner = document.getElementById('api-warning-banner');
       document.getElementById('loading-indicator').classList.remove('hidden');
       document.getElementById('timeline-wrapper').classList.add('hidden');
 
       if (!scriptUrl) {
-        warningBanner.classList.remove('hidden');
         agendas = getLocalFallbackData();
         applyAutoRange();
         document.getElementById('loading-indicator').classList.add('hidden');
@@ -643,8 +587,6 @@
         refreshAllViews();
         return;
       }
-
-      warningBanner.classList.add('hidden');
 
       try {
         const res = await fetch(scriptUrl);
@@ -1146,7 +1088,6 @@
       } else if (e.key === 'Escape') {
         if (isModalOpen()) closeAgendaModal();
         closeDeleteConfirm();
-        closeConfigModal();
       }
     });
 
