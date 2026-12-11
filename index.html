@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monitoring Agenda General Manager — Executive Planner</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23f472b6'/%3E%3Cstop offset='52%25' stop-color='%23a855f7'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M22 14v8M42 14v8M16 28h32M18 18h28a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z' fill='none' stroke='%23ffffff' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <title>Monitoring Agenda General Manager</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📅</text></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,20 +88,20 @@
 </head>
 <body class="text-slate-700 antialiased selection:bg-blush-200 selection:text-blush-900 overflow-x-hidden">
 
-  <!-- Top Compact Navigation Bar (Responsif Split-Screen & HP) -->
-  <nav class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-pink-100/80">
-    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+  <!-- Top Compact Navigation Bar -->
+  <nav class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-pink-100/80">
+    <div class="max-w-[1400px] mx-auto px-3 sm:px-5 lg:px-8 py-2.5 flex items-center justify-between gap-2">
       
       <!-- Kiri: Logo & Judul -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl pastel-accent-bg flex items-center justify-center text-white shadow-sm shadow-pink-200 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl pastel-accent-bg flex items-center justify-center text-white shadow-sm shadow-pink-200 shrink-0">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base lg:text-lg font-extrabold text-slate-800 tracking-tight truncate">
+            <h1 class="text-sm md:text-base xl:text-lg font-extrabold text-slate-800 tracking-tight truncate">
               Executive Agenda Planner
             </h1>
             <span class="hidden xl:inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blush-50 text-blush-600 border border-blush-200/70 whitespace-nowrap shrink-0">
@@ -109,13 +109,13 @@
             </span>
           </div>
           <p class="text-[11px] text-slate-400 font-medium truncate">
-            Secretarial Portal • General Manager Schedule
+            Secretarial Portal • General Manager
           </p>
         </div>
       </div>
 
-      <!-- Kanan: Statistik (Layar Penuh) & Tombol Aksi -->
-      <div class="flex items-center gap-2 shrink-0">
+      <!-- Kanan: Statistik & Tombol Aksi -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <div class="hidden 2xl:flex items-center gap-2 bg-slate-50/90 border border-slate-200/70 px-3 py-1.5 rounded-2xl text-xs whitespace-nowrap">
           <span class="flex items-center gap-1.5 font-semibold text-blush-600">
             <span class="w-2 h-2 rounded-full bg-blush-500"></span>
@@ -133,16 +133,17 @@
           </span>
         </div>
 
-        <button onclick="loadFromSheets()" title="Sinkronkan ulang jadwal"
-          class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-lilac-600 bg-white hover:bg-lilac-50 border border-slate-200/80 transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0">
+        <button onclick="loadFromSheets()" title="Refresh jadwal"
+          class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-lilac-600 bg-white hover:bg-lilac-50 border border-slate-200/80 transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0">
           <span>🔄</span>
-          <span class="hidden lg:inline">Refresh</span>
+          <span class="hidden xl:inline">Refresh</span>
         </button>
 
         <button onclick="openAgendaModal()"
-          class="px-3.5 py-2 rounded-xl text-xs font-bold text-white btn-gradient shadow-sm cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0">
-          <span>＋ Tambah Agenda</span>
-          <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-extrabold bg-white/25 text-white rounded-md border border-white/30">F1</kbd>
+          class="px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold text-white btn-gradient shadow-sm cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <span>＋ Tambah</span>
+          <span class="hidden md:inline">Agenda</span>
+          <kbd class="hidden xl:inline-block px-1.5 py-0.5 text-[10px] font-extrabold bg-white/25 text-white rounded-md border border-white/30">F1</kbd>
         </button>
       </div>
 
@@ -150,47 +151,47 @@
   </nav>
 
   <!-- Main Workspace -->
-  <div class="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+  <div class="max-w-[1400px] mx-auto px-3 sm:px-5 lg:px-8 py-4 sm:py-6">
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
 
       <!-- LEFT COLUMN: TIMELINE VIEW & FILTERS -->
-      <div class="lg:col-span-8 space-y-4 sm:space-y-5 min-w-0">
+      <div class="xl:col-span-8 space-y-4 min-w-0">
 
-        <div class="planner-card rounded-3xl p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+        <div class="planner-card rounded-3xl p-3.5 sm:p-5 space-y-3.5">
+          <!-- Baris Filter Rentang Waktu & Date Picker -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
               <button data-range="today" onclick="setRangeFilter('today')"
-                class="range-pill px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer">
+                class="range-pill px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer">
                 Hari Ini
               </button>
               <button data-range="tomorrow" onclick="setRangeFilter('tomorrow')"
-                class="range-pill px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer">
+                class="range-pill px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer">
                 Besok
               </button>
               <button data-range="week" onclick="setRangeFilter('week')"
-                class="range-pill px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer">
+                class="range-pill px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer">
                 Minggu Ini
               </button>
               <button data-range="all" onclick="setRangeFilter('all')"
-                class="range-pill px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer">
+                class="range-pill px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer">
                 Semua Jadwal
               </button>
             </div>
 
-            <div class="flex items-center gap-2 w-full sm:w-auto">
-              <div class="relative flex items-center w-full sm:w-auto">
-                <input type="date" id="custom-date-picker" onchange="handleCustomDateChange()"
-                  title="Pilih tanggal spesifik"
-                  class="w-full sm:w-auto px-3 py-1.5 rounded-xl text-xs font-semibold bg-baby-50/70 border border-baby-200/80 text-slate-700 focus:outline-none focus:ring-2 focus:ring-lilac-300 cursor-pointer" />
-                <button id="clear-date-filter" onclick="clearCustomDate()"
-                  class="hidden ml-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-blush-50 text-blush-600 hover:bg-blush-100 cursor-pointer shrink-0" title="Hapus filter tanggal">
-                  ✕
-                </button>
-              </div>
+            <div class="flex items-center gap-1.5 w-full md:w-auto">
+              <input type="date" id="custom-date-picker" onchange="handleCustomDateChange()"
+                title="Pilih tanggal spesifik"
+                class="flex-1 md:w-auto px-3 py-1.5 rounded-xl text-xs font-semibold bg-baby-50/70 border border-baby-200/80 text-slate-700 focus:outline-none focus:ring-2 focus:ring-lilac-300 cursor-pointer" />
+              <button id="clear-date-filter" onclick="clearCustomDate()"
+                class="hidden px-2.5 py-1.5 rounded-xl text-xs font-bold bg-blush-50 text-blush-600 hover:bg-blush-100 cursor-pointer shrink-0" title="Hapus filter tanggal">
+                ✕
+              </button>
             </div>
           </div>
 
-          <div class="pt-3 border-t border-slate-100 flex flex-col gap-3">
+          <!-- Mini Calendar Strip + Status & Search -->
+          <div class="pt-3 border-t border-slate-100 space-y-3">
             <div id="mini-calendar-strip" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
 
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
@@ -203,7 +204,7 @@
                 <option value="Batal">Batal</option>
               </select>
 
-              <div class="relative flex-1">
+              <div class="relative flex-1 min-w-0">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
@@ -221,7 +222,7 @@
             </h2>
             <p id="timeline-subtitle" class="text-xs text-slate-500 truncate"></p>
           </div>
-          <span id="timeline-count-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-pink-100 text-blush-600 shadow-2xs shrink-0">
+          <span id="timeline-count-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-pink-100 text-blush-600 shadow-2xs shrink-0 whitespace-nowrap">
             0 Agenda
           </span>
         </div>
@@ -238,7 +239,7 @@
       </div>
 
       <!-- RIGHT STICKY SIDEBAR -->
-      <aside id="sidebar-workspace" class="lg:col-span-4 lg:sticky lg:top-20 space-y-4 sm:space-y-5 min-w-0">
+      <aside id="sidebar-workspace" class="xl:col-span-4 xl:sticky xl:top-20 space-y-4 min-w-0">
 
         <div class="planner-card rounded-3xl p-4 sm:p-5 border border-baby-100/90 space-y-3.5">
           <div class="flex items-center justify-between gap-2">
@@ -252,12 +253,12 @@
               </div>
             </div>
             <button onclick="copyWhatsAppText()"
-              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1.5 shrink-0">
+              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1.5 shrink-0 whitespace-nowrap">
               <span>Salin WA</span>
             </button>
           </div>
 
-          <div class="bg-[#f0fdf4]/70 border border-emerald-200/70 rounded-2xl p-3.5 sm:p-4 max-h-80 overflow-y-auto">
+          <div class="bg-[#f0fdf4]/70 border border-emerald-200/70 rounded-2xl p-3.5 max-h-80 overflow-y-auto">
             <pre id="wa-preview-box" class="font-sans text-xs leading-relaxed text-slate-700 whitespace-pre-wrap break-words"></pre>
           </div>
         </div>
@@ -265,7 +266,7 @@
         <div class="planner-card rounded-3xl p-4 border border-pink-100/80 bg-gradient-to-br from-blush-50/60 via-white to-baby-50/60">
           <div class="flex items-center justify-between gap-2 text-xs">
             <span class="font-bold text-slate-600">Pintasan Keyboard</span>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 shrink-0">
               <span class="inline-flex items-center gap-1 text-[11px] text-slate-500">
                 <kbd class="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 font-bold text-blush-600 shadow-2xs">F1</kbd> Tambah
               </span>
@@ -286,7 +287,7 @@
     <div id="agenda-form-card"
       class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-pink-100 timeline-enter">
       
-      <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-blush-50 via-lilac-50 to-baby-50 border-b border-pink-100/80 flex items-center justify-between sticky top-0 z-10">
+      <div class="px-5 py-4 bg-gradient-to-r from-blush-50 via-lilac-50 to-baby-50 border-b border-pink-100/80 flex items-center justify-between sticky top-0 z-10">
         <div class="flex items-center gap-3 min-w-0">
           <div id="form-mode-icon" class="w-9 h-9 rounded-xl btn-gradient text-white flex items-center justify-center font-bold text-base shadow-xs shrink-0">
             ＋
@@ -306,7 +307,7 @@
         </button>
       </div>
 
-      <form id="agenda-main-form" onsubmit="handleFormSubmit(event)" class="p-5 sm:p-6 space-y-4">
+      <form id="agenda-main-form" onsubmit="handleFormSubmit(event)" class="p-5 space-y-4">
         <input type="hidden" id="edit-agenda-id" />
 
         <div>
@@ -317,7 +318,7 @@
             class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-50/70 border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-lilac-300 focus:border-lilac-400 transition-all" />
         </div>
 
-        <div class="grid grid-cols-12 gap-2.5 sm:gap-3">
+        <div class="grid grid-cols-12 gap-2.5">
           <div class="col-span-12 sm:col-span-6">
             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
               Tanggal <span class="text-blush-500">*</span>
@@ -454,9 +455,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // KONEKSI PERMANEN KE GOOGLE APPS SCRIPT WEB APP
-    // =========================================================================
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwy7IxVwvPHmwuAUqFXJ5FH6dj11JT6kyAyt_XcQ2sjC8iF9SLC_bJ3L5sevF7nBNq37Q/exec';
     const LOCAL_BACKUP_KEY = 'gm_agenda_github_local_v1';
 
@@ -504,9 +502,6 @@
       }
     }
 
-    // =========================================================================
-    // FETCH API KE GOOGLE APPS SCRIPT
-    // =========================================================================
     async function loadFromSheets() {
       document.getElementById('loading-indicator').classList.remove('hidden');
       document.getElementById('timeline-wrapper').classList.add('hidden');
@@ -672,9 +667,9 @@
       document.querySelectorAll('.range-pill').forEach(pill => {
         const key = pill.getAttribute('data-range');
         if (key === activeRange) {
-          pill.className = 'range-pill px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer text-white btn-gradient shadow-xs shadow-pink-200';
+          pill.className = 'range-pill px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer text-white btn-gradient shadow-xs shadow-pink-200';
         } else {
-          pill.className = 'range-pill px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer text-slate-600 bg-slate-100/80 hover:bg-blush-50 hover:text-blush-600';
+          pill.className = 'range-pill px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer text-slate-600 bg-slate-100/80 hover:bg-blush-50 hover:text-blush-600';
         }
       });
 
@@ -746,7 +741,7 @@
 
       if (filtered.length === 0) {
         wrapper.innerHTML = `
-          <div class="planner-card rounded-3xl p-8 sm:p-10 text-center">
+          <div class="planner-card rounded-3xl p-8 text-center">
             <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-blush-100 to-baby-100 flex items-center justify-center text-2xl">
               🗓️
             </div>
@@ -789,7 +784,7 @@
               <div class="flex-1 h-px bg-gradient-to-r from-pink-200/80 via-purple-200/50 to-transparent"></div>
             </div>
 
-            <div class="relative pl-3 sm:pl-6 space-y-3.5 before:content-[''] before:absolute before:left-[18px] sm:before:left-[31px] before:top-3 before:bottom-3 before:w-0.5 before:bg-gradient-to-b before:from-blush-300 before:via-lilac-300 before:to-baby-300">
+            <div class="relative pl-3 sm:pl-5 space-y-3 before:content-[''] before:absolute before:left-[18px] sm:before:left-[27px] before:top-3 before:bottom-3 before:w-0.5 before:bg-gradient-to-b before:from-blush-300 before:via-lilac-300 before:to-baby-300">
               ${items.map(item => renderTimelineItem(item)).join('')}
             </div>
           </div>
@@ -806,17 +801,17 @@
       const jamDisplay = item.jamSelesai ? `${item.jamMulai} – ${item.jamSelesai} WIB` : `${item.jamMulai} WIB`;
 
       return `
-        <div class="relative flex items-start gap-2.5 sm:gap-4 timeline-enter group">
+        <div class="relative flex items-start gap-2.5 sm:gap-3.5 timeline-enter group">
           <div class="relative z-10 mt-4 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full ${cfg.dot} ring-4 shrink-0 transition-transform group-hover:scale-110"></div>
 
-          <div class="flex-1 min-w-0 planner-card rounded-2xl p-3.5 sm:p-5 border-l-4 ${cfg.accentBorder} hover:shadow-md transition-all ${isDimmed ? 'opacity-80' : ''}">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3">
+          <div class="flex-1 min-w-0 planner-card rounded-2xl p-3.5 sm:p-4 border-l-4 ${cfg.accentBorder} hover:shadow-md transition-all ${isDimmed ? 'opacity-80' : ''}">
+            <div class="flex items-start justify-between gap-2">
               <div class="space-y-1.5 flex-1 min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                  <span class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold bg-gradient-to-r from-blush-50 to-lilac-50 text-lilac-700 border border-pink-100">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-gradient-to-r from-blush-50 to-lilac-50 text-lilac-700 border border-pink-100 whitespace-nowrap">
                     🕒 ${jamDisplay}
                   </span>
-                  <span class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-slate-600 bg-slate-100/90 px-2 sm:px-2.5 py-0.5 rounded-lg max-w-full">
+                  <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 bg-slate-100/90 px-2 py-0.5 rounded-lg max-w-full">
                     📍 <span class="truncate">${escapeHTML(item.tempat)}</span>
                   </span>
                 </div>
@@ -832,23 +827,23 @@
                 ` : ''}
               </div>
 
-              <div class="flex items-center gap-1.5 self-end sm:self-start shrink-0">
+              <div class="flex items-center gap-1 shrink-0">
                 <button type="button" onclick="loadAgendaToEdit('${item.id}')"
-                  class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-baby-50 hover:bg-baby-100 text-baby-700 border border-baby-200/70 transition cursor-pointer">
+                  class="px-2 py-1 rounded-lg text-[11px] font-bold bg-baby-50 hover:bg-baby-100 text-baby-700 border border-baby-200/70 transition cursor-pointer">
                   Edit
                 </button>
                 <button type="button" onclick="promptDeleteAgenda('${item.id}')"
-                  class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/70 transition cursor-pointer">
+                  class="px-2 py-1 rounded-lg text-[11px] font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/70 transition cursor-pointer">
                   Hapus
                 </button>
               </div>
             </div>
 
-            <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
               <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                Ubah Status:
+                Status:
               </span>
-              <div class="grid grid-cols-4 sm:flex sm:flex-wrap items-center gap-1">
+              <div class="grid grid-cols-4 sm:flex items-center gap-1 w-full sm:w-auto">
                 ${statuses.map(st => {
                   const isActive = item.status === st;
                   const activeColors = {
@@ -859,7 +854,7 @@
                   };
                   return `
                     <button type="button" onclick="quickSetStatus('${item.id}', '${st}')"
-                      class="px-1.5 sm:px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-all cursor-pointer text-center truncate ${
+                      class="px-2 py-1 rounded-lg text-[10px] font-bold border transition-all cursor-pointer text-center truncate ${
                         isActive
                           ? activeColors[st]
                           : 'bg-white text-slate-500 border-slate-200 hover:border-blush-300 hover:text-blush-600'
@@ -875,9 +870,6 @@
       `;
     }
 
-    // =========================================================================
-    // MODAL POP-UP & KEYBOARD SHORTCUTS (F1, F12, ESC)
-    // =========================================================================
     function fillPlace(text) {
       document.getElementById('field-tempat').value = text;
     }
@@ -1031,9 +1023,6 @@
       }
     }
 
-    // =========================================================================
-    // DELETE CONFIRMATION
-    // =========================================================================
     function promptDeleteAgenda(id) {
       const item = agendas.find(a => a.id === id);
       if (!item) return;
@@ -1066,9 +1055,6 @@
       }
     }
 
-    // =========================================================================
-    // LIVE WHATSAPP PREVIEW & COPY
-    // =========================================================================
     function getTargetDateForWA() {
       if (activeRange === 'custom' && customDate) return customDate;
       if (activeRange === 'tomorrow') return getLocalDateStr(1);
