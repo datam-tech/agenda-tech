@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Monitoring Agenda General Manager — Executive Planner</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Plus Jakarta Sans Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -78,20 +76,6 @@
       cursor: not-allowed;
       transform: none;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(203, 213, 225, 0.7);
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(244, 114, 182, 0.6);
-    }
     @keyframes slideIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -101,34 +85,34 @@
     }
   </style>
 </head>
-<body class="text-slate-700 antialiased selection:bg-blush-200 selection:text-blush-900">
+<body class="text-slate-700 antialiased selection:bg-blush-200 selection:text-blush-900 overflow-x-hidden">
 
   <!-- Top Compact Navigation Bar -->
-  <nav class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-pink-100/80">
-    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl pastel-accent-bg flex items-center justify-center text-white shadow-sm shadow-pink-200 shrink-0">
+  <nav class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-pink-100/80">
+    <div class="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:h-16 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl pastel-accent-bg flex items-center justify-center text-white shadow-sm shadow-pink-200 shrink-0">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
         </div>
-        <div>
+        <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-extrabold text-slate-800 tracking-tight leading-none">
+            <h1 class="text-sm sm:text-lg font-extrabold text-slate-800 tracking-tight leading-tight truncate">
               Executive Agenda Planner
             </h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blush-50 text-blush-600 border border-blush-200/70">
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blush-50 text-blush-600 border border-blush-200/70 shrink-0">
               Divisi Technology
             </span>
           </div>
-          <p class="text-[11px] text-slate-400 font-medium mt-0.5">
+          <p class="text-[11px] text-slate-400 font-medium mt-0.5 truncate">
             Secretarial Portal • General Manager Schedule
           </p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <div class="hidden md:flex items-center gap-2 bg-slate-50/90 border border-slate-200/70 px-3 py-1.5 rounded-2xl text-xs">
+      <div class="flex items-center gap-2 shrink-0 ml-auto sm:ml-0">
+        <div class="hidden xl:flex items-center gap-2 bg-slate-50/90 border border-slate-200/70 px-3 py-1.5 rounded-2xl text-xs">
           <span class="flex items-center gap-1.5 font-semibold text-blush-600">
             <span class="w-2 h-2 rounded-full bg-blush-500"></span>
             Hari Ini: <strong id="nav-stat-today" class="font-extrabold">-</strong>
@@ -145,72 +129,68 @@
           </span>
         </div>
 
-        <button onclick="openConfigModal()" title="Atur URL Google Apps Script"
-          class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-blush-600 bg-white hover:bg-blush-50 border border-slate-200/80 transition-colors cursor-pointer">
-          ⚙️ API URL
-        </button>
-
         <button onclick="loadFromSheets()" title="Sinkronkan ulang dengan Google Sheets"
-          class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-lilac-600 bg-white hover:bg-lilac-50 border border-slate-200/80 transition-colors cursor-pointer">
-          🔄 Refresh
+          class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-lilac-600 bg-white hover:bg-lilac-50 border border-slate-200/80 transition-colors cursor-pointer flex items-center gap-1">
+          <span>🔄</span>
+          <span class="hidden sm:inline">Refresh</span>
         </button>
 
         <button onclick="openAgendaModal()"
-          class="px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold text-white btn-gradient shadow-sm cursor-pointer flex items-center gap-2">
-          <span>＋ Tambah Agenda</span>
-          <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-extrabold bg-white/25 text-white rounded-md border border-white/30">F1</kbd>
+          class="px-3 sm:px-4 py-2 rounded-xl text-xs font-bold text-white btn-gradient shadow-sm cursor-pointer flex items-center gap-1.5">
+          <span>＋ Tambah<span class="hidden sm:inline"> Agenda</span></span>
+          <kbd class="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-extrabold bg-white/25 text-white rounded-md border border-white/30">F1</kbd>
         </button>
       </div>
     </div>
   </nav>
 
   <!-- Main Workspace -->
-  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <div class="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
 
       <!-- LEFT COLUMN: TIMELINE VIEW & FILTERS -->
-      <div class="lg:col-span-8 space-y-5">
+      <div class="lg:col-span-8 space-y-4 sm:space-y-5 min-w-0">
 
-        <div class="planner-card rounded-3xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="planner-card rounded-3xl p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
               <button data-range="today" onclick="setRangeFilter('today')"
-                class="range-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer">
+                class="range-pill px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer">
                 Hari Ini
               </button>
               <button data-range="tomorrow" onclick="setRangeFilter('tomorrow')"
-                class="range-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer">
+                class="range-pill px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer">
                 Besok
               </button>
               <button data-range="week" onclick="setRangeFilter('week')"
-                class="range-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer">
+                class="range-pill px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer">
                 Minggu Ini
               </button>
               <button data-range="all" onclick="setRangeFilter('all')"
-                class="range-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer">
+                class="range-pill px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer">
                 Semua Jadwal
               </button>
             </div>
 
-            <div class="flex items-center gap-2">
-              <div class="relative flex items-center">
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+              <div class="relative flex items-center w-full sm:w-auto">
                 <input type="date" id="custom-date-picker" onchange="handleCustomDateChange()"
                   title="Pilih tanggal spesifik"
-                  class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-baby-50/70 border border-baby-200/80 text-slate-700 focus:outline-none focus:ring-2 focus:ring-lilac-300 cursor-pointer" />
+                  class="w-full sm:w-auto px-3 py-1.5 rounded-xl text-xs font-semibold bg-baby-50/70 border border-baby-200/80 text-slate-700 focus:outline-none focus:ring-2 focus:ring-lilac-300 cursor-pointer" />
                 <button id="clear-date-filter" onclick="clearCustomDate()"
-                  class="hidden ml-1 px-2 py-1.5 rounded-xl text-xs font-bold bg-blush-50 text-blush-600 hover:bg-blush-100 cursor-pointer" title="Hapus filter tanggal">
+                  class="hidden ml-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-blush-50 text-blush-600 hover:bg-blush-100 cursor-pointer shrink-0" title="Hapus filter tanggal">
                   ✕
                 </button>
               </div>
             </div>
           </div>
 
-          <div class="pt-3 border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div id="mini-calendar-strip" class="flex items-center gap-1.5 overflow-x-auto"></div>
+          <div class="pt-3 border-t border-slate-100 flex flex-col gap-3">
+            <div id="mini-calendar-strip" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
 
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
               <select id="status-filter" onchange="renderTimeline()"
-                class="px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 focus:outline-none focus:ring-2 focus:ring-blush-200 cursor-pointer">
+                class="px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 focus:outline-none focus:ring-2 focus:ring-blush-200 cursor-pointer sm:w-40 shrink-0">
                 <option value="ALL">Semua Status</option>
                 <option value="Terjadwal">Terjadwal</option>
                 <option value="Selesai">Selesai</option>
@@ -218,25 +198,25 @@
                 <option value="Batal">Batal</option>
               </select>
 
-              <div class="relative flex-1 sm:w-48">
+              <div class="relative flex-1">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
-                <input type="text" id="search-box" oninput="renderTimeline()" placeholder="Cari agenda / ruang..."
+                <input type="text" id="search-box" oninput="renderTimeline()" placeholder="Cari agenda, ruang, atau catatan..."
                   class="w-full pl-8 pr-3 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blush-200" />
               </div>
             </div>
           </div>
         </div>
 
-        <div class="flex items-center justify-between px-1">
-          <div>
-            <h2 id="timeline-title" class="text-base sm:text-lg font-extrabold text-slate-800">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <div class="min-w-0">
+            <h2 id="timeline-title" class="text-base sm:text-lg font-extrabold text-slate-800 truncate">
               Timeline Hari Ini
             </h2>
-            <p id="timeline-subtitle" class="text-xs text-slate-500"></p>
+            <p id="timeline-subtitle" class="text-xs text-slate-500 truncate"></p>
           </div>
-          <span id="timeline-count-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-pink-100 text-blush-600 shadow-2xs">
+          <span id="timeline-count-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-pink-100 text-blush-600 shadow-2xs shrink-0">
             0 Agenda
           </span>
         </div>
@@ -253,32 +233,32 @@
       </div>
 
       <!-- RIGHT STICKY SIDEBAR -->
-      <aside id="sidebar-workspace" class="lg:col-span-4 lg:sticky lg:top-22 space-y-5">
+      <aside id="sidebar-workspace" class="lg:col-span-4 lg:sticky lg:top-20 space-y-4 sm:space-y-5 min-w-0">
 
-        <div class="planner-card rounded-3xl p-5 border border-baby-100/90 space-y-3.5">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm font-bold">
+        <div class="planner-card rounded-3xl p-4 sm:p-5 border border-baby-100/90 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm font-bold shrink-0">
                 💬
               </span>
-              <div>
-                <h4 class="text-xs sm:text-sm font-extrabold text-slate-800">Preview Broadcast WhatsApp</h4>
-                <p id="wa-preview-date-label" class="text-[11px] text-slate-400 font-medium">Jadwal Hari Ini</p>
+              <div class="min-w-0">
+                <h4 class="text-xs sm:text-sm font-extrabold text-slate-800 truncate">Preview Broadcast WhatsApp</h4>
+                <p id="wa-preview-date-label" class="text-[11px] text-slate-400 font-medium truncate">Jadwal Hari Ini</p>
               </div>
             </div>
             <button onclick="copyWhatsAppText()"
-              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1.5">
+              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1.5 shrink-0">
               <span>Salin WA</span>
             </button>
           </div>
 
-          <div class="bg-[#f0fdf4]/70 border border-emerald-200/70 rounded-2xl p-4 max-h-80 overflow-y-auto">
+          <div class="bg-[#f0fdf4]/70 border border-emerald-200/70 rounded-2xl p-3.5 sm:p-4 max-h-80 overflow-y-auto">
             <pre id="wa-preview-box" class="font-sans text-xs leading-relaxed text-slate-700 whitespace-pre-wrap break-words"></pre>
           </div>
         </div>
 
         <div class="planner-card rounded-3xl p-4 border border-pink-100/80 bg-gradient-to-br from-blush-50/60 via-white to-baby-50/60">
-          <div class="flex items-center justify-between text-xs">
+          <div class="flex items-center justify-between gap-2 text-xs">
             <span class="font-bold text-slate-600">Pintasan Keyboard</span>
             <div class="flex items-center gap-2">
               <span class="inline-flex items-center gap-1 text-[11px] text-slate-500">
@@ -297,31 +277,31 @@
 
   <!-- POP-UP MODAL: TAMBAH / EDIT AGENDA -->
   <div id="agenda-modal-overlay" onclick="handleOverlayClick(event)"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/40 backdrop-blur-xs">
     <div id="agenda-form-card"
-      class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-pink-100 timeline-enter">
+      class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-pink-100 timeline-enter">
       
-      <div class="px-6 py-4 bg-gradient-to-r from-blush-50 via-lilac-50 to-baby-50 border-b border-pink-100/80 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div id="form-mode-icon" class="w-9 h-9 rounded-xl btn-gradient text-white flex items-center justify-center font-bold text-base shadow-xs">
+      <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-blush-50 via-lilac-50 to-baby-50 border-b border-pink-100/80 flex items-center justify-between sticky top-0 z-10">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="form-mode-icon" class="w-9 h-9 rounded-xl btn-gradient text-white flex items-center justify-center font-bold text-base shadow-xs shrink-0">
             ＋
           </div>
-          <div>
-            <h3 id="form-mode-title" class="text-base font-extrabold text-slate-800">
+          <div class="min-w-0">
+            <h3 id="form-mode-title" class="text-base font-extrabold text-slate-800 truncate">
               Tambah Agenda
             </h3>
-            <p id="form-mode-desc" class="text-xs text-slate-500">
+            <p id="form-mode-desc" class="text-xs text-slate-500 truncate">
               Catat jadwal baru untuk General Manager
             </p>
           </div>
         </div>
         <button type="button" onclick="closeAgendaModal()" title="Tutup (Esc)"
-          class="w-8 h-8 rounded-xl bg-white/80 hover:bg-white text-slate-400 hover:text-blush-600 border border-slate-200/70 flex items-center justify-center text-lg font-bold transition cursor-pointer">
-          &times;
+          class="w-8 h-8 rounded-xl bg-white/80 hover:bg-white text-slate-400 hover:text-blush-600 border border-slate-200/70 flex items-center justify-center text-lg font-bold transition cursor-pointer shrink-0">
+          ×
         </button>
       </div>
 
-      <form id="agenda-main-form" onsubmit="handleFormSubmit(event)" class="p-6 space-y-4">
+      <form id="agenda-main-form" onsubmit="handleFormSubmit(event)" class="p-5 sm:p-6 space-y-4">
         <input type="hidden" id="edit-agenda-id" />
 
         <div>
@@ -332,7 +312,7 @@
             class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-50/70 border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-lilac-300 focus:border-lilac-400 transition-all" />
         </div>
 
-        <div class="grid grid-cols-12 gap-3">
+        <div class="grid grid-cols-12 gap-2.5 sm:gap-3">
           <div class="col-span-12 sm:col-span-6">
             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
               Tanggal <span class="text-blush-500">*</span>
@@ -386,7 +366,7 @@
           <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
             Status
           </label>
-          <div class="grid grid-cols-4 gap-2" id="form-status-group">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="form-status-group">
             <label class="cursor-pointer">
               <input type="radio" name="field-status" value="Terjadwal" checked class="peer sr-only" />
               <div class="text-center py-2 px-1 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-500 peer-checked:bg-baby-50 peer-checked:text-baby-700 peer-checked:border-baby-400 transition">
@@ -425,12 +405,12 @@
         <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
           <button type="button" onclick="closeAgendaModal()"
             class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
-            Batal <span class="text-[10px] font-normal text-slate-400 ml-1">(Esc)</span>
+            Batal <span class="hidden sm:inline text-[10px] font-normal text-slate-400 ml-1">(Esc)</span>
           </button>
           <button type="submit" id="submit-agenda-btn"
             class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white btn-gradient shadow-md shadow-pink-200/70 cursor-pointer flex items-center gap-2">
             <span id="submit-btn-label">Simpan Agenda</span>
-            <kbd class="px-1.5 py-0.5 text-[10px] font-extrabold bg-white/25 text-white rounded-md border border-white/30">F12</kbd>
+            <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-extrabold bg-white/25 text-white rounded-md border border-white/30">F12</kbd>
           </button>
         </div>
       </form>
@@ -452,7 +432,7 @@
           class="flex-1 py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
           Batal
         </button>
-        <button id="btn-confirm-delete" onclick="executeDeleteAgenda()"
+        <button onclick="executeDeleteAgenda()"
           class="flex-1 py-2.5 rounded-xl text-xs font-bold text-white bg-rose-500 hover:bg-rose-600 shadow-xs transition cursor-pointer">
           Ya, Hapus
         </button>
@@ -461,18 +441,18 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 max-w-[92vw]">
     <div class="bg-slate-800/95 text-white px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 border border-white/10">
-      <span class="w-5 h-5 rounded-full pastel-accent-bg flex items-center justify-center text-[10px] font-bold">✓</span>
+      <span class="w-5 h-5 rounded-full pastel-accent-bg flex items-center justify-center text-[10px] font-bold shrink-0">✓</span>
       <span id="toast-text" class="text-xs font-semibold">Berhasil</span>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // TEMPELKAN URL WEB APP GOOGLE APPS SCRIPT ANDA DI BAWAH INI (/exec)
+    // URL WEB APP GOOGLE APPS SCRIPT SUDAH TERHUBUNG PERMANEN
     // =========================================================================
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/PASTE_URL_DEPLOY_ANDA_DISINI/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwy7IxVwvPHmwuAUqFXJ5FH6dj11JT6kyAyt_XcQ2sjC8iF9SLC_bJ3L5sevF7nBNq37Q/exec';
     const LOCAL_BACKUP_KEY = 'gm_agenda_github_local_v1';
 
     let agendas = [];
@@ -481,9 +461,6 @@
     let pendingDeleteId = null;
 
     function getScriptUrl() {
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('PASTE_URL_DEPLOY_ANDA_DISINI')) {
-        return '';
-      }
       return APPS_SCRIPT_URL.trim();
     }
 
@@ -518,105 +495,57 @@
       return `${DAY_NAMES[dt.getDay()]}, ${dt.getDate()} ${MONTH_NAMES[dt.getMonth()]} ${dt.getFullYear()}`;
     }
 
-    function getLocalFallbackData() {
+    // =========================================================================
+    // KONEKSI FETCH API KE GOOGLE APPS SCRIPT
+    // =========================================================================
+    async function loadFromSheets() {
+      document.getElementById('loading-indicator').classList.remove('hidden');
+      document.getElementById('timeline-wrapper').classList.add('hidden');
+
+      const apiUrl = getScriptUrl();
+
       try {
-        const raw = localStorage.getItem(LOCAL_BACKUP_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return [
-        {
-          id: 'AGD-179688517',
-          tanggal: '2026-12-15',
-          jamMulai: '08:00',
-          jamSelesai: '11:30',
-          agenda: 'Pelatihan Anti Korupsi & Tata Kelola Perusahaan',
-          tempat: 'Aula Graha Lt 3',
-          status: 'Terjadwal',
-          notes: 'M-820/MH.H/2026'
-        },
-        {
-          id: 'AGD-179688527',
-          tanggal: '2026-12-15',
-          jamMulai: '09:00',
-          jamSelesai: '10:00',
-          agenda: 'Rapat Gabungan Evaluasi Audit Internal',
-          tempat: 'Ruang Rapat Direksi',
-          status: 'Terjadwal',
-          notes: '67/AUDIT/INKA/2026'
-        },
-        {
-          id: 'AGD-179688536',
-          tanggal: '2026-12-11',
-          jamMulai: '08:30',
-          jamSelesai: '09:30',
-          agenda: 'Training Penyusunan KPI Divisi',
-          tempat: 'Aula Graha Lt 3',
-          status: 'Terjadwal',
-          notes: 'M-807/MH.H/2026'
+        const res = await fetch(apiUrl);
+        const json = await res.json();
+        if (json.status === 'success') {
+          agendas = Array.isArray(json.data) ? json.data : [];
+          localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(agendas));
+        } else {
+          throw new Error(json.message || 'Gagal membaca data');
         }
-      ];
-    }
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal sinkron ke Sheets, menampilkan cache lokal');
+        try {
+          agendas = JSON.parse(localStorage.getItem(LOCAL_BACKUP_KEY) || '[]');
+        } catch (e) {
+          agendas = [];
+        }
+      }
 
-    function saveLocalFallbackData(list) {
-      try {
-        localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(list));
-      } catch (e) {}
-    }
-
-    function applyAutoRange() {
       const todayStr = getLocalDateStr(0);
       const hasToday = agendas.some(a => a.tanggal === todayStr);
       if (!hasToday && agendas.length > 0 && activeRange === 'today') {
         activeRange = 'all';
       }
-    }
 
-    // =========================================================================
-    // KONEKSI FETCH API KE GOOGLE APPS SCRIPT
-    // =========================================================================
-    async function loadFromSheets() {
-      const scriptUrl = getScriptUrl();
-      document.getElementById('loading-indicator').classList.remove('hidden');
-      document.getElementById('timeline-wrapper').classList.add('hidden');
-
-      if (!scriptUrl) {
-        agendas = getLocalFallbackData();
-        applyAutoRange();
-        document.getElementById('loading-indicator').classList.add('hidden');
-        document.getElementById('timeline-wrapper').classList.remove('hidden');
-        refreshAllViews();
-        return;
-      }
-
-      try {
-        const res = await fetch(scriptUrl);
-        const json = await res.json();
-        if (json.status === 'success') {
-          agendas = Array.isArray(json.data) ? json.data : [];
-          applyAutoRange();
-        } else {
-          showToast('Error Sheets: ' + (json.message || 'Gagal memuat'));
-        }
-      } catch (err) {
-        showToast('Gagal terhubung ke API: ' + err.message);
-      } finally {
-        document.getElementById('loading-indicator').classList.add('hidden');
-        document.getElementById('timeline-wrapper').classList.remove('hidden');
-        refreshAllViews();
-      }
+      document.getElementById('loading-indicator').classList.add('hidden');
+      document.getElementById('timeline-wrapper').classList.remove('hidden');
+      refreshAllViews();
     }
 
     async function postToSheets(bodyObj) {
-      const scriptUrl = getScriptUrl();
-      if (!scriptUrl) return null;
-
-      // Menggunakan text/plain agar bebas dari preflight CORS di Google Apps Script
-      const res = await fetch(scriptUrl, {
+      const apiUrl = getScriptUrl();
+      const res = await fetch(apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(bodyObj)
       });
-      return await res.json();
+      const json = await res.json();
+      if (json.status !== 'success') {
+        throw new Error(json.message || 'Gagal memproses permintaan');
+      }
+      return json;
     }
 
     function refreshAllViews() {
@@ -731,9 +660,9 @@
       document.querySelectorAll('.range-pill').forEach(pill => {
         const key = pill.getAttribute('data-range');
         if (key === activeRange) {
-          pill.className = 'range-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer text-white btn-gradient shadow-xs shadow-pink-200';
+          pill.className = 'range-pill px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer text-white btn-gradient shadow-xs shadow-pink-200';
         } else {
-          pill.className = 'range-pill px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer text-slate-600 bg-slate-100/80 hover:bg-blush-50 hover:text-blush-600';
+          pill.className = 'range-pill px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer text-slate-600 bg-slate-100/80 hover:bg-blush-50 hover:text-blush-600';
         }
       });
 
@@ -805,7 +734,7 @@
 
       if (filtered.length === 0) {
         wrapper.innerHTML = `
-          <div class="planner-card rounded-3xl p-10 text-center">
+          <div class="planner-card rounded-3xl p-8 sm:p-10 text-center">
             <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-blush-100 to-baby-100 flex items-center justify-center text-2xl">
               🗓️
             </div>
@@ -816,7 +745,7 @@
             <button type="button" onclick="openAgendaModal()"
               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white btn-gradient shadow-xs cursor-pointer">
               <span>＋ Tambah Agenda</span>
-              <kbd class="px-1.5 py-0.5 text-[10px] bg-white/25 rounded-md">F1</kbd>
+              <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] bg-white/25 rounded-md">F1</kbd>
             </button>
           </div>
         `;
@@ -838,7 +767,7 @@
         html += `
           <div class="space-y-3">
             <div class="flex items-center gap-2.5">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold ${
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold ${
                 isToday
                   ? 'bg-blush-500 text-white shadow-xs shadow-pink-200'
                   : (isTomorrow ? 'bg-baby-100 text-baby-700 border border-baby-200' : 'bg-white text-slate-700 border border-slate-200')
@@ -848,7 +777,7 @@
               <div class="flex-1 h-px bg-gradient-to-r from-pink-200/80 via-purple-200/50 to-transparent"></div>
             </div>
 
-            <div class="relative pl-4 sm:pl-6 space-y-3.5 before:content-[''] before:absolute before:left-[23px] sm:before:left-[31px] before:top-3 before:bottom-3 before:w-0.5 before:bg-gradient-to-b before:from-blush-300 before:via-lilac-300 before:to-baby-300">
+            <div class="relative pl-3 sm:pl-6 space-y-3.5 before:content-[''] before:absolute before:left-[18px] sm:before:left-[31px] before:top-3 before:bottom-3 before:w-0.5 before:bg-gradient-to-b before:from-blush-300 before:via-lilac-300 before:to-baby-300">
               ${items.map(item => renderTimelineItem(item)).join('')}
             </div>
           </div>
@@ -865,27 +794,27 @@
       const jamDisplay = item.jamSelesai ? `${item.jamMulai} – ${item.jamSelesai} WIB` : `${item.jamMulai} WIB`;
 
       return `
-        <div class="relative flex items-start gap-3.5 sm:gap-4 timeline-enter group">
-          <div class="relative z-10 mt-4 w-4 h-4 rounded-full ${cfg.dot} ring-4 shrink-0 transition-transform group-hover:scale-110"></div>
+        <div class="relative flex items-start gap-2.5 sm:gap-4 timeline-enter group">
+          <div class="relative z-10 mt-4 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full ${cfg.dot} ring-4 shrink-0 transition-transform group-hover:scale-110"></div>
 
-          <div class="flex-1 planner-card rounded-2xl p-4 sm:p-5 border-l-4 ${cfg.accentBorder} hover:shadow-md transition-all ${isDimmed ? 'opacity-80' : ''}">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div class="flex-1 min-w-0 planner-card rounded-2xl p-3.5 sm:p-5 border-l-4 ${cfg.accentBorder} hover:shadow-md transition-all ${isDimmed ? 'opacity-80' : ''}">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3">
               <div class="space-y-1.5 flex-1 min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-gradient-to-r from-blush-50 to-lilac-50 text-lilac-700 border border-pink-100">
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                  <span class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-lg text-[11px] sm:text-xs font-extrabold bg-gradient-to-r from-blush-50 to-lilac-50 text-lilac-700 border border-pink-100">
                     🕒 ${jamDisplay}
                   </span>
-                  <span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 bg-slate-100/90 px-2.5 py-0.5 rounded-lg">
-                    📍 <span class="truncate max-w-[200px] sm:max-w-xs">${escapeHTML(item.tempat)}</span>
+                  <span class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-slate-600 bg-slate-100/90 px-2 sm:px-2.5 py-0.5 rounded-lg max-w-full">
+                    📍 <span class="truncate">${escapeHTML(item.tempat)}</span>
                   </span>
                 </div>
 
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-800 leading-snug ${item.status === 'Batal' ? 'line-through text-slate-400' : ''}">
+                <h4 class="text-sm sm:text-base font-extrabold text-slate-800 leading-snug break-words ${item.status === 'Batal' ? 'line-through text-slate-400' : ''}">
                   ${escapeHTML(item.agenda)}
                 </h4>
 
                 ${item.notes ? `
-                  <p class="text-xs text-slate-600 bg-baby-50/60 border border-baby-100 rounded-xl px-3 py-2 leading-relaxed">
+                  <p class="text-xs text-slate-600 bg-baby-50/60 border border-baby-100 rounded-xl px-3 py-2 leading-relaxed break-words">
                     <span class="font-bold text-baby-700">Notes:</span> ${escapeHTML(item.notes)}
                   </p>
                 ` : ''}
@@ -903,11 +832,11 @@
               </div>
             </div>
 
-            <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                 Ubah Status:
               </span>
-              <div class="flex flex-wrap items-center gap-1">
+              <div class="grid grid-cols-4 sm:flex sm:flex-wrap items-center gap-1">
                 ${statuses.map(st => {
                   const isActive = item.status === st;
                   const activeColors = {
@@ -918,7 +847,7 @@
                   };
                   return `
                     <button type="button" onclick="quickSetStatus('${item.id}', '${st}')"
-                      class="px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
+                      class="px-1.5 sm:px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-all cursor-pointer text-center truncate ${
                         isActive
                           ? activeColors[st]
                           : 'bg-white text-slate-500 border-slate-200 hover:border-blush-300 hover:text-blush-600'
@@ -1043,33 +972,13 @@
       btn.disabled = true;
       label.textContent = 'Menyimpan...';
 
-      if (!getScriptUrl()) {
-        if (editId) {
-          const idx = agendas.findIndex(a => a.id === editId);
-          if (idx !== -1) agendas[idx] = { ...payload, id: editId };
-        } else {
-          agendas.push({ ...payload, id: 'AGD-' + Date.now() });
-        }
-        saveLocalFallbackData(agendas);
-        btn.disabled = false;
-        label.textContent = 'Simpan Agenda';
-        closeAgendaModal();
-        showToast(editId ? 'Perubahan tersimpan (Lokal)' : 'Agenda tersimpan (Lokal)');
-        refreshAllViews();
-        return;
-      }
-
       try {
-        const res = await postToSheets({ action: 'save', payload: payload });
-        if (res && res.status === 'success') {
-          closeAgendaModal();
-          showToast(editId ? 'Perubahan tersimpan ke Sheets' : 'Agenda baru tersimpan ke Sheets');
-          await loadFromSheets();
-        } else {
-          showToast('Gagal menyimpan: ' + (res?.message || 'Error tidak diketahui'));
-        }
+        await postToSheets({ action: 'save', payload: payload });
+        closeAgendaModal();
+        showToast(editId ? 'Perubahan agenda tersimpan ke Sheets' : 'Agenda baru tersimpan ke Sheets');
+        await loadFromSheets();
       } catch (err) {
-        showToast('Error koneksi: ' + err.message);
+        showToast('Gagal menyimpan: ' + err.message);
       } finally {
         btn.disabled = false;
         label.textContent = 'Simpan Agenda';
@@ -1095,22 +1004,18 @@
       const idx = agendas.findIndex(a => a.id === id);
       if (idx === -1 || agendas[idx].status === newStatus) return;
 
+      const oldStatus = agendas[idx].status;
       agendas[idx].status = newStatus;
       refreshAllViews();
 
-      if (!getScriptUrl()) {
-        saveLocalFallbackData(agendas);
-        showToast(`Status diubah ke "${newStatus}" ✓`);
-        return;
-      }
-
-      showToast(`Memperbarui status ke "${newStatus}"...`);
       try {
+        showToast(`Memperbarui status ke "${newStatus}"...`);
         await postToSheets({ action: 'status', id: id, newStatus: newStatus });
         showToast(`Status diubah ke "${newStatus}" ✓`);
       } catch (err) {
+        agendas[idx].status = oldStatus;
+        refreshAllViews();
         showToast('Gagal update status: ' + err.message);
-        loadFromSheets();
       }
     }
 
@@ -1139,16 +1044,8 @@
       const targetId = pendingDeleteId;
       closeDeleteConfirm();
 
-      if (!getScriptUrl()) {
-        agendas = agendas.filter(a => a.id !== targetId);
-        saveLocalFallbackData(agendas);
-        refreshAllViews();
-        showToast('Agenda telah dihapus');
-        return;
-      }
-
-      showToast('Menghapus agenda dari Sheets...');
       try {
+        showToast('Menghapus agenda dari Sheets...');
         await postToSheets({ action: 'delete', id: targetId });
         showToast('Agenda telah dihapus');
         await loadFromSheets();
@@ -1229,15 +1126,13 @@
 
     function escapeHTML(str) {
       if (!str) return '';
-      return str.replace(/[&<>"']/g, function(m) {
-        return {
-          '&': '&amp;',
-          '<': '&lt;',
-          '>': '&gt;',
-          '"': '&quot;',
-          "'": '&#39;'
-        }[m];
-      });
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&',
+        '<': '<',
+        '>': '>',
+        '"': '"',
+        "'": '''
+      }[m]));
     }
 
     window.addEventListener('DOMContentLoaded', loadFromSheets);
