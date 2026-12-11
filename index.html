@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monitoring Agenda General Manager</title>
+  <title>Monitoring Agenda General Manager — Executive Planner</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📅</text></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -230,7 +230,7 @@
         <!-- Loading Indicator -->
         <div id="loading-indicator" class="planner-card rounded-3xl p-10 text-center">
           <div class="inline-block w-8 h-8 border-4 border-pink-200 border-t-pink-500 rounded-full animate-spin mb-3"></div>
-          <p class="text-xs font-semibold text-slate-500">Memuat jadwal...</p>
+          <p id="loading-text" class="text-xs font-semibold text-slate-500">Memuat jadwal dari Google Sheets...</p>
         </div>
 
         <!-- Vertical Timeline Container -->
@@ -477,8 +477,8 @@
     }
 
     function parseYMD(dateStr) {
-      const [y, m, d] = dateStr.split('-').map(Number);
-      return new Date(y, m - 1, d);
+      const parts = String(dateStr).split('-').map(Number);
+      return new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
     }
 
     function toYMD(dateObj) {
@@ -494,6 +494,19 @@
       return `${DAY_NAMES[dt.getDay()]}, ${dt.getDate()} ${MONTH_NAMES[dt.getMonth()]} ${dt.getFullYear()}`;
     }
 
+    function normalizeAgendaItem(raw, idx) {
+      return {
+        id: String(raw.id || raw.ID || ('row_' + idx)),
+        agenda: String(raw.agenda || raw.Agenda || raw.kegiatan || ''),
+        tanggal: String(raw.tanggal || raw.Tanggal || '').slice(0, 10),
+        jamMulai: String(raw.jamMulai || raw.jam_mulai || raw.JamMulai || raw.mulai || '').slice(0, 5),
+        jamSelesai: String(raw.jamSelesai || raw.jam_selesai || raw.JamSelesai || raw.selesai || '').slice(0, 5),
+        tempat: String(raw.tempat || raw.Tempat || raw.lokasi || ''),
+        status: String(raw.status || raw.Status || 'Terjadwal'),
+        notes: String(raw.notes || raw.Notes || raw.catatan || '')
+      };
+    }
+
     function applyInitialRangeFallback() {
       const todayStr = getLocalDateStr(0);
       const hasToday = agendas.some(a => a.tanggal === todayStr);
@@ -503,42 +516,56 @@
     }
 
     async function loadFromSheets() {
-      document.getElementById('loading-indicator').classList.remove('hidden');
-      document.getElementById('timeline-wrapper').classList.add('hidden');
+      const loader = document.getElementById('loading-indicator');
+      const wrapper = document.getElementById('timeline-wrapper');
+      loader.classList.remove('hidden');
+      wrapper.classList.add('hidden');
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000);
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
 
       try {
-        const res = await fetch(APPS_SCRIPT_URL, {
+        const res = await fetch(APPS_SCRIPT_URL + '?t=' + Date.now(), {
           method: 'GET',
           redirect: 'follow',
           signal: controller.signal
         });
         clearTimeout(timeoutId);
 
-        const json = await res.json();
-        if (json.status === 'success') {
-          agendas = Array.isArray(json.data) ? json.data : [];
-          localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(agendas));
-        } else {
-          throw new Error(json.message || 'Gagal membaca data');
+        const text = await res.text();
+        let json;
+        try {
+          json = JSON.parse(text);
+        } catch (e) {
+          throw new Error('Server tidak mengembalikan JSON (cek izin akses Web App harus "Anyone")');
         }
+
+        let rawList = [];
+        if (Array.isArray(json)) {
+          rawList = json;
+        } else if (json && Array.isArray(json.data)) {
+          rawList = json.data;
+        } else if (json && json.status === 'error') {
+          throw new Error(json.message || 'Error dari Apps Script');
+        }
+
+        agendas = rawList.map((item, idx) => normalizeAgendaItem(item, idx));
+        localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(agendas));
       } catch (err) {
         clearTimeout(timeoutId);
         console.error(err);
-        showToast('Gagal sinkron ke server, menampilkan cache lokal');
+        showToast('Gagal memuat dari server: ' + err.message);
         try {
           agendas = JSON.parse(localStorage.getItem(LOCAL_BACKUP_KEY) || '[]');
         } catch (e) {
           agendas = [];
         }
+      } finally {
+        applyInitialRangeFallback();
+        loader.classList.add('hidden');
+        wrapper.classList.remove('hidden');
+        refreshAllViews();
       }
-
-      applyInitialRangeFallback();
-      document.getElementById('loading-indicator').classList.add('hidden');
-      document.getElementById('timeline-wrapper').classList.remove('hidden');
-      refreshAllViews();
     }
 
     async function postToSheets(bodyObj) {
@@ -548,8 +575,14 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(bodyObj)
       });
-      const json = await res.json();
-      if (json.status !== 'success') {
+      const text = await res.text();
+      let json = {};
+      try {
+        json = JSON.parse(text);
+      } catch (e) {
+        return { status: 'success' };
+      }
+      if (json.status === 'error') {
         throw new Error(json.message || 'Gagal memproses permintaan');
       }
       return json;
@@ -1119,20 +1152,17 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         banner.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
-      }, 2800);
+      }, 3200);
     }
 
     function escapeHTML(str) {
       if (!str) return '';
-      return str.replace(/[&<>"']/g, function(m) {
-        return {
-          '&': '&',
-          '<': '<',
-          '>': '>',
-          '"': '"',
-          "'": '''
-        }[m];
-      });
+      return String(str)
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
     }
 
     window.addEventListener('DOMContentLoaded', loadFromSheets);
